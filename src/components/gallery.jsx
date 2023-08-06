@@ -3,7 +3,7 @@ import React from "react";
 
 export const Gallery = (props) => {
   return (
-    <div id="portfolio">
+    <div id="portfolio" className="section">
       <div className="container">
         <div className="row">
           <div className="col-xs-12 col-md-2">

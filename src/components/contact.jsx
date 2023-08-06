@@ -33,7 +33,7 @@ export const Contact = (props) => {
   };
   return (
     <div>
-      <div id="contact">
+      <div id="contact" className="section">
         <div className="container">
           <div className="col-md-2">
           </div>

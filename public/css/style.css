@@ -205,6 +205,9 @@ a:focus,
   outline: none;
   outline-offset: none;
 }
+.section {
+  padding-bottom: 50px;
+}
 /* Header Section */
 .intro {
   display: table;
@@ -223,11 +226,12 @@ a:focus,
 .intro h1 {
   font-family: "Raleway", sans-serif;
   color: #fff;
-  font-size: 82px;
+  font-size: 60px;
   font-weight: 700;
   text-transform: uppercase;
   margin-top: 0;
-  margin-bottom: 10px;
+  margin-bottom: 20px;
+  max-width: 100%;
 }
 .intro h1 span {
   font-weight: 800;
@@ -248,9 +252,9 @@ header .intro-text {
 }
 /* About Section */
 #about {
-  padding-top: 100px;
-  padding-bottom: 50px;
-  background-color: ;
+  padding-top: 60px;
+  /* padding-bottom: 50px; */
+  /* background-color: ; */
 }
 #about h3 {
   font-size: 22px;
@@ -289,7 +293,7 @@ header .intro-text {
 }
 /* Portfolio Section */
 #portfolio {
-  padding-bottom: 60px;
+  /* padding-bottom: 60px; */
 }
 .portfolio-item {
   margin: 1px -15px 0 -14px;
@@ -378,7 +382,7 @@ header .intro-text {
 }
 /* Contact Section */
 #contact {
-  padding: 60px 0 60px;
+  /* padding: 60px 0 60px; */
   /* background: #303030; */
   /* color: rgba(255, 255, 255, 0.75); */
   /* color: black; */
@@ -412,7 +416,7 @@ header .intro-text {
   border: 2px solid #000;
 }
 #contact .btn-custom:hover {
-  color: #1f386e;
+  color: #fff;
   background: #000;
 }
 label {
