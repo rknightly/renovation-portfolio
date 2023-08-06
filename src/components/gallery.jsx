@@ -1,7 +1,26 @@
-import { Image } from "./image";
-import React from "react";
+import { React, createRef, useEffect } from "react";
+import ImageGallery from "react-image-gallery";
+
+import "react-image-gallery/styles/css/image-gallery.css";
 
 export const Gallery = (props) => {
+
+  const gallery = createRef();
+
+  const images = [1, 2, 3, 4].map(i => {
+    return {
+      original: `img/gallery/00${i}.jpg`,
+      thumbnail: `img/gallery/00${i}.jpg`,
+      originalHeight: 500
+    }
+  });
+
+  useEffect(() => {
+    if (gallery.current) {
+      gallery.current.play();
+    }
+  }, [gallery]);
+
   return (
     <div id="portfolio" className="section">
       <div className="container">
@@ -14,22 +33,7 @@ export const Gallery = (props) => {
               <h2>Work Samples</h2>
             </div>
             <div className="row">
-              <div className="portfolio-items">
-                {props.data
-                  ? props.data.map((d, i) => (
-                      <div
-                        key={`${d.title}-${i}`}
-                        className="col-sm-6 col-md-4 col-lg-4"
-                      >
-                        <Image
-                          title={d.title}
-                          largeImage={d.largeImage}
-                          smallImage={d.smallImage}
-                        />
-                      </div>
-                    ))
-                  : "Loading..."}
-              </div>
+              <ImageGallery items={images} originalHeight={500} ref={gallery}/>;
             </div>
           </div>
         </div>
