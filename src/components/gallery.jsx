@@ -7,14 +7,13 @@ export const Gallery = (props) => {
 
   const [photoURLs, setPhotoURLs] = useState([]);
 
-// Replace 'YOUR_API_KEY' and 'FOLDER_ID' with your actual API key and folder ID.
-const apiKey = 'REMOVED_GOOGLE_API_KEY';
-const folderId = 'REMOVED_DRIVE_FOLDER_ID';
+  // ID of folder in google drive containing photos
+  const folderId = 'REMOVED_DRIVE_FOLDER_ID';
 
-// URL to fetch files in the folder using the Drive API.
-const apiUrl = `https://www.googleapis.com/drive/v3/files?q='${folderId}'+in+parents&key=${apiKey}`;
+  // API URL to fetch the image URLs for the gallery
+  const apiUrl = `api/getImageURLs/?folderId=${folderId}`;
 
-  // Fetch photo URLs from google drive
+  // Fetch photo URLs from Netlify function
   useEffect(() => {
     async function fetchPhotoURLs() {
       try {
@@ -26,11 +25,7 @@ const apiUrl = `https://www.googleapis.com/drive/v3/files?q='${folderId}'+in+par
           return;
         }
 
-        const photoURLs = data.files
-          .filter((file) => file.mimeType.startsWith('image/'))
-          .map((file) => `http://drive.google.com/uc?export=view&id=${file.id}`);
-
-        setPhotoURLs(photoURLs);
+        setPhotoURLs(data);
       } catch (error) {
         console.error('Error fetching data:', error);
       }

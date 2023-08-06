@@ -1,5 +1,6 @@
 const axios = require('axios');
 
+// Takes the ID of a folder in google drive and returns a list of URLs of the images in that folder.
 exports.handler = async function (event) {
   try {
     const folderId = event.queryStringParameters.folderId;
