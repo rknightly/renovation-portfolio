@@ -1,33 +1,44 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import emailjs from "emailjs-com";
 import React from "react";
 
-const initialState = {
+const EMAIL_JS_CONFIG = {
+  serviceID: "service_2g9ni1k",
+  templateID: "lbrn_contact_template",
+  userID: "bZsa7uTHdu1zEc_Hq"
+}
+
+const initialFormState = {
   name: "",
   email: "",
   message: "",
 };
 export const Contact = (props) => {
-  const [{ name, email, message }, setState] = useState(initialState);
+  const [{ name, email, message }, setFormState] = useState(initialFormState);
+  const [submitButtonText, setSubmitButtonText] = useState("Send Message");
+  const formRef = useRef(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setState((prevState) => ({ ...prevState, [name]: value }));
+    setFormState((prevState) => ({ ...prevState, [name]: value }));
   };
-  const clearState = () => setState({ ...initialState });
+  const clearState = () => setFormState({ ...initialFormState });
 
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log(name, email, message);
     emailjs
-      .sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", e.target, "YOUR_USER_ID")
+      .sendForm(EMAIL_JS_CONFIG.serviceID, EMAIL_JS_CONFIG.templateID, e.target, EMAIL_JS_CONFIG.userID)
       .then(
         (result) => {
           console.log(result.text);
           clearState();
+          formRef.current.reset();
+          setSubmitButtonText("Message Sent!");
         },
         (error) => {
           console.log(error.text);
+          setSubmitButtonText("An Error Occured!");
         }
       );
   };
@@ -46,7 +57,7 @@ export const Contact = (props) => {
                   get back to you as soon as possible.
                 </p>
               </div>
-              <form name="sentMessage" validate onSubmit={handleSubmit}>
+              <form name="sentMessage" validate onSubmit={handleSubmit} ref={formRef}>
                 <div className="row">
                   <div className="col-md-6">
                     <div className="form-group">
@@ -91,7 +102,7 @@ export const Contact = (props) => {
                 </div>
                 <div id="success"></div>
                 <button type="submit" className="btn btn-custom btn-lg">
-                  Send Message
+                  {submitButtonText}
                 </button>
               </form>
             </div>
