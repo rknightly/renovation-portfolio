@@ -206,8 +206,8 @@ a:focus,
   outline-offset: none;
 }
 .section {
-  padding-top: 50px;
-  padding-bottom: 50px;
+  padding-top: 60px;
+  padding-bottom: 60px;
 }
 /* Header Section */
 .intro {
@@ -294,38 +294,18 @@ header .intro-text {
 }
 /* Portfolio Section */
 .image-gallery-icon {
-  color: #5f5f5f !important;
+  /* color: #5f5f5f !important; */
+}
+.image-gallery-icon:hover {
+  color: #888 !important;
 }
 #portfolio {
-  background-color: #eeeeee;
-  /* max-height:300px; */
-  /* padding-bottom: 60px; */
+  background: #f5f5f5;
 }
 .portfolio-item {
   margin: 1px -15px 0 -14px;
   padding: 0;
 }
-/* .portfolio-item .hover-bg {
-  overflow: hidden;
-  position: relative;
-  margin: 0;
-} */
-/* .hover-bg .hover-text {
-  position: absolute;
-  text-align: center;
-  margin: 0 auto;
-  color: #fff;
-  background: linear-gradient(
-    to right,
-    rgba(99, 114, 255, 0.8) 0%,
-    rgba(92, 169, 251, 0.8) 100%
-  );
-  padding: 30% 0 0;
-  height: 100%;
-  width: 100%;
-  opacity: 0;
-  transition: all 0.5s;
-} */
 .hover-bg .hover-text > h4 {
   opacity: 0;
   color: #fff;
@@ -391,7 +371,6 @@ header .intro-text {
   /* padding: 60px 0 60px; */
   /* background: #303030; */
   /* color: rgba(255, 255, 255, 0.75); */
-  /* color: black; */
 }
 #contact .section-title {
   margin-bottom: 25px;
@@ -468,7 +447,7 @@ label {
 }
 /* Footer Section*/
 #footer {
-  background: #f6f6f6;
+  background: #f5f5f5;
   padding: 30px 0;
 }
 #footer p {
