@@ -1,4 +1,4 @@
-import { React, createRef, useEffect, useState } from "react";
+import { React, useEffect, useState } from "react";
 import ImageGallery from "react-image-gallery";
 
 import "react-image-gallery/styles/css/image-gallery.css";
@@ -7,11 +7,8 @@ export const Gallery = (props) => {
 
   const [photoURLs, setPhotoURLs] = useState([]);
 
-  // ID of folder in google drive containing photos
-  const folderId = 'REMOVED_DRIVE_FOLDER_ID';
-
   // API URL to fetch the image URLs for the gallery
-  const apiUrl = `api/getImageURLs/?folderId=${folderId}`;
+  const apiUrl = `api/getImageURLs`;
 
   // Fetch photo URLs from Netlify function
   useEffect(() => {
@@ -34,24 +31,14 @@ export const Gallery = (props) => {
     fetchPhotoURLs();
   }, [apiUrl]);
 
-  // Reference to the ImageGallery component
-  const gallery = createRef();
-
   // List of image metadata for the ImageGallery
   const images = photoURLs.map(url => {
     return {
       original: url,
       thumbnail: url,
-      originalHeight: 500
+      originalHeight: 500,
     }
   });
-
-  // "Play" the image gallery so the images auto-cycle
-  useEffect(() => {
-    if (gallery.current) {
-      gallery.current.play();
-    }
-  }, [gallery]);
 
   return (
     <div id="portfolio" className="section">
@@ -65,7 +52,7 @@ export const Gallery = (props) => {
               <h2>Work Samples</h2>
             </div>
             <div className="row">
-              <ImageGallery items={images} originalHeight={500} ref={gallery}/>;
+              <ImageGallery items={images} autoPlay={true} slideInterval={5000} />;
             </div>
           </div>
         </div>

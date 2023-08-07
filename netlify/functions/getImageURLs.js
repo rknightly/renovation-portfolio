@@ -1,20 +1,15 @@
 const axios = require('axios');
 
+
+// ID of folder in google drive containing photos
+const googleDriveFolderID = process.env.GOOGLE_DRIVE_FOLDER_ID;
+const googleAPIKey = process.env.GOOGLE_API_KEY;
+const googleAPIURL = `https://www.googleapis.com/drive/v3/files?q='${googleDriveFolderID}'+in+parents&key=${googleAPIKey}`;
+
 // Takes the ID of a folder in google drive and returns a list of URLs of the images in that folder.
 exports.handler = async function (event) {
   try {
-    const folderId = event.queryStringParameters.folderId;
-    if (!folderId) {
-      return {
-        statusCode: 400,
-        body: JSON.stringify({ error: 'Folder ID is missing in the request query parameters.' }),
-      };
-    }
-
-    const apiKey = process.env.GOOGLE_API_KEY;
-    const apiUrl = `https://www.googleapis.com/drive/v3/files?q='${folderId}'+in+parents&key=${apiKey}`;
-
-    const response = await axios.get(apiUrl);
+    const response = await axios.get(googleAPIURL);
     const data = response.data;
 
     if (data.error) {
