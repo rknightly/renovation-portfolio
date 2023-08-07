@@ -1,11 +1,14 @@
 const axios = require('axios');
 
-
-// ID of folder in google drive containing photos
+// Define parameters for google API request
 const googleDriveFolderID = process.env.GOOGLE_DRIVE_FOLDER_ID;
 const googleAPIKey = process.env.GOOGLE_API_KEY;
 const orderPhotosBy = 'name';
-const googleAPIURL = `https://www.googleapis.com/drive/v3/files?q='${googleDriveFolderID}'+in+parents&key=${googleAPIKey}&orderBy=${orderPhotosBy}`;
+
+// Construct URL for google API
+const baseURL = 'https://www.googleapis.com/drive/v3/files';
+const queryParams = `q='${googleDriveFolderID}'+in+parents&key=${googleAPIKey}&orderBy=${orderPhotosBy}`;
+const googleAPIURL = `${baseURL}?${queryParams}`;
 
 // Takes the ID of a folder in google drive and returns a list of URLs of the images in that folder.
 exports.handler = async function (event) {
