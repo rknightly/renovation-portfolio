@@ -52,7 +52,7 @@ export const Gallery = (props) => {
               <h2>Work Samples</h2>
             </div>
             <div className="row">
-              <ImageGallery items={images} autoPlay={true} slideInterval={5000} />;
+              <ImageGallery items={images} />;
             </div>
           </div>
         </div>
