@@ -53,7 +53,7 @@ export const Contact = (props) => {
               <div className="section-title">
                 <h2>Contact Us</h2>
                 <p>
-                  Please fill out the form below to send us an email and we will
+                  Please email us at <b>lambourg.renovations@gmail.com</b> or fill out the form below and we will
                   get back to you as soon as possible.
                 </p>
               </div>
