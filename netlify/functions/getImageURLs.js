@@ -24,7 +24,7 @@ exports.handler = async function (event) {
     }
 
     const imageFiles = data.files.filter((file) => file.mimeType.startsWith('image/'));
-    const imageUrls = imageFiles.map((file) => `https://lh3.google.com/u/0/d/${file.id}`);
+    const imageUrls = imageFiles.map((file) => `https://lh3.googleusercontent.com/d/${file.id}`);
 
     return {
       statusCode: 200,
