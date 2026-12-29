@@ -1,15 +1,6 @@
-# Lambourg Renovations, LLC Portfolio
+# Lambourg Renovations
 
-Made using [this template](https://github.com/issaafalkattan/React-Landing-Page-Template)
+The website at [lambourgrenovations.com](https://lambourgrenovations.com). Built with Astro, hosted on Netlify.
 
-## Usage
-1. npm install
-2. npm install -g netlify-cli
-3. netlify dev
-
-## Design
-- Frontend: ReactJS
-- Backend: Netlify
-  - Content Storage: Google Drive stores images for gallery.
-  - Netlify function (getImageURLs) uses Google Drive API to get the list of URLs for the images in the (public) Drive folder.
-  - EmailJS sends emails for "Contact Us" form.
+To add photos: put them in a folder under `src/photos/`, run `npm run photos:fix`, and open a pull request.
+See [AGENTS.md](AGENTS.md) for full instructions.

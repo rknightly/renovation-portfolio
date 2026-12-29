@@ -1,0 +1,212 @@
+---
+import { Font, Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { gallery } from "../gallery";
+import heroPhoto from "../hero.jpg";
+import logo from "../logo.png";
+import "../styles.css";
+
+const name = "Lambourg Renovations, LLC";
+const email = "lambourg.renovations@gmail.com";
+const description =
+  "Lambourg Renovations, LLC specializes in custom home renovations and design in the Greater Houston area: kitchens, baths, remodeling, carpentry, flooring, painting, electrical, and plumbing.";
+const services = [
+  "Custom kitchens and baths",
+  "Interior and exterior remodeling",
+  "Carpentry",
+  "Flooring",
+  "Painting",
+  "Electrical",
+  "Plumbing",
+];
+
+const shareImage = await getImage({ src: heroPhoto, width: 1200, height: 630, fit: "cover", format: "jpg" });
+const withFull = <T extends { image: ImageMetadata }>(photos: T[]) =>
+  Promise.all(
+    photos.map(async (photo) => ({
+      ...photo,
+      full: (await getImage({ src: photo.image, width: Math.min(photo.image.width, 1600) })).src,
+    })),
+  );
+const sections = await Promise.all(
+  gallery.map(async (category) => ({
+    ...category,
+    photos: await withFull(category.photos),
+    pairs: await Promise.all(
+      category.pairs.map(async (pair) => ({ ...pair, sides: await withFull(pair.sides) })),
+    ),
+  })),
+);
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name,
+  description,
+  email,
+  url: Astro.site,
+  image: new URL(shareImage.src, Astro.site),
+  areaServed: "Greater Houston, Texas",
+});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{name} | Home renovations in Houston</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:image" content={new URL(shareImage.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-sans" preload />
+    <script type="application/ld+json" is:inline set:html={structuredData} />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="where">
+        <a class="brand" href="#top" aria-label="Lambourg Renovations, back to top">
+          <Image src={logo} alt="" width={27} height={32} densities={[1, 2, 3]} loading="eager" />
+          <span>Lambourg Renovations</span>
+        </a>
+        <span id="current-section" aria-hidden="true"></span>
+      </div>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <h1>Home renovations in Greater Houston</h1>
+          <p>Custom kitchens, baths and remodeling from an insured team with over 20 years of experience.</p>
+          <div class="actions">
+            <a class="button" href="#contact">Contact us</a>
+            <a href="#work">See our work</a>
+          </div>
+        </div>
+        <Image
+          src={heroPhoto}
+          alt="Gray kitchen with a center island"
+          widths={[480, 800, 1200, 1600]}
+          sizes="(min-width: 800px) 50vw, 100vw"
+          priority
+        />
+      </section>
+
+      <section id="work">
+        <h2>Our work</h2>
+        <nav class="jump" aria-label="Photo categories">
+          {sections.map((s) => <a href={`#${s.folder}`}>{s.title}</a>)}
+        </nav>
+        {
+          sections.map((s) => (
+            <section id={s.folder} class="category">
+              <h3>{s.title}</h3>
+              {s.pairs.length > 0 && (
+                <ul class="pairs">
+                  {s.pairs.map((pair) => (
+                    <li>
+                      <div class="pair">
+                        {pair.sides.map((side) => (
+                          <a href={side.full} data-photo data-caption={`${side.label}: ${pair.caption}`}>
+                            <Image
+                              src={side.image}
+                              alt={`${side.label}: ${pair.caption}`}
+                              widths={[360, 600]}
+                              sizes="(min-width: 800px) 310px, 50vw"
+                            />
+                            <span aria-hidden="true">{side.label}</span>
+                          </a>
+                        ))}
+                      </div>
+                      <p>{pair.caption}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {s.photos.length > 0 && (
+                <ul class="photos">
+                  {s.photos.map((photo) => (
+                    <li>
+                      <a href={photo.full} data-photo data-caption={photo.caption ?? ""}>
+                        <Image
+                          src={photo.image}
+                          alt={photo.alt}
+                          widths={[360, 600, 900]}
+                          sizes="(min-width: 1000px) 380px, (min-width: 600px) 50vw, 100vw"
+                        />
+                      </a>
+                      {photo.caption && <p>{photo.caption}</p>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+      </section>
+
+      <section id="about" class="split">
+        <div>
+          <h2>About us</h2>
+          <p>
+            Lambourg Renovations, LLC specializes in custom home renovations and design. We are an insured LLC with over
+            20 years of experience.
+          </p>
+          <p>
+            Our customers remain loyal due to our commitment to excellence and attention to detail. References are
+            available upon request.
+          </p>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul class="services">{services.map((s) => <li>{s}</li>)}</ul>
+        </div>
+      </section>
+
+      <section id="contact" class="split">
+        <div>
+          <h2>Contact us</h2>
+          <p>Send us a message and we will get back to you as soon as possible, or email us directly.</p>
+          <p><a href={`mailto:${email}`}>{email}</a></p>
+        </div>
+        <form id="contact-form">
+          <label>Name <input name="name" autocomplete="name" required /></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+          <label>Message <textarea name="message" rows="5" required></textarea></label>
+          <div class="trap" aria-hidden="true">
+            <label>Leave this empty <input name="company_fax" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <button class="button" type="submit">Send message</button>
+          <p role="status" id="form-status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>{name}</footer>
+
+    <dialog id="viewer" aria-label="Photo viewer">
+      <img alt="" />
+      <p></p>
+      <button type="button" data-step="-1" aria-label="Previous photo">&#8592;</button>
+      <button type="button" data-step="1" aria-label="Next photo">&#8594;</button>
+      <button type="button" data-close aria-label="Close">&#10005;</button>
+    </dialog>
+
+    <script>
+      import "../scripts/viewer";
+      import "../scripts/section";
+      import "../scripts/contact";
+    </script>
+  </body>
+</html>
