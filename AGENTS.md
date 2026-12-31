@@ -32,7 +32,7 @@ To remove a photo, delete the file and its caption. To add a category, add a fol
 | --- | --- |
 | Text, services, contact details | `src/pages/index.astro` |
 | Large photo at the top | `src/hero.jpg` (strip its metadata too) |
-| Customer reviews | `src/reviews.json` (exact wording, approved by the owner) |
+| Customer reviews | `src/reviews.json` (exact wording, approved by the owner; brackets replace personal names) |
 | Styles | `src/styles.css` |
 | Category name in the top bar | `src/scripts/section.ts` |
 | Full-screen photo viewer | `src/scripts/viewer.ts` |
