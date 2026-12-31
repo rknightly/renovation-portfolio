@@ -53,9 +53,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 #work, #reviews, .split { padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter); max-width: 1320px; margin: 0 auto; }
 .jump { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.25rem; }
-.category { margin-top: clamp(4.5rem, 9vw, 6.5rem); padding-top: 1.25rem; border-top: 4px solid var(--navy); scroll-margin-top: 1.5rem; }
-.category h3 { font-size: clamp(2rem, 3.5vw, 2.5rem); letter-spacing: -0.02em; color: var(--navy); }
-.jump + .category { margin-top: 3rem; }
+.category { margin-top: 6rem; scroll-margin-top: 1.5rem; }
+.category h3 { font-size: 2.25rem; letter-spacing: -0.02em; }
+.jump + .category { margin-top: 3.5rem; }
 /* Rows, not columns, so the first photos are at the top on every screen size. */
 .photos { display: grid; gap: 1.5rem 1.25rem; align-items: start; margin-top: 1.25rem; }
 .photos a { display: block; }
