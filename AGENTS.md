@@ -17,8 +17,8 @@ Merging to `main` publishes it. Make changes on a branch (or a fork) and open a 
 ### Before and after
 
 Add two files in the same folder that differ only in the ending: `05-laundry-before.jpg` and `05-laundry-after.jpg`.
-The site shows them side by side and adds the labels, so don't use collages or type words on the photos.
-Take both from the same spot if possible; the gallery crops them to squares. Caption the pair once, without the
+The site shows each one on its own, Before then After, and adds the labels, so don't use collages or type words on the photos.
+Take both from the same spot if possible. Caption the pair once, without the
 ending or extension: `"before-and-after/05-laundry": "New laundry room"`.
 
 Also check that photos don't show house numbers, faces, mail or screens.
@@ -32,6 +32,7 @@ To remove a photo, delete the file and its caption. To add a category, add a fol
 | --- | --- |
 | Text, services, contact details | `src/pages/index.astro` |
 | Large photo at the top | `src/hero.jpg` (strip its metadata too) |
+| Customer reviews | `src/reviews.json` (exact wording, approved by the owner) |
 | Styles | `src/styles.css` |
 | Category name in the top bar | `src/scripts/section.ts` |
 | Full-screen photo viewer | `src/scripts/viewer.ts` |
