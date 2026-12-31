@@ -16,7 +16,7 @@ a { color: var(--navy); text-underline-offset: 0.2em; }
 :focus-visible { outline: 3px solid #5b93cf; outline-offset: 3px; }
 h1, h2, h3 { font-weight: 600; line-height: 1.1; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); letter-spacing: -0.03em; }
-h2 { font-size: clamp(2rem, 3.5vw, 2.75rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(2.375rem, 3.5vw, 2.75rem); letter-spacing: -0.02em; }
 h3 { font-size: 1.375rem; }
 p { max-width: 60ch; }
 ul { list-style: none; margin: 0; padding: 0; }
@@ -51,18 +51,20 @@ ul { list-style: none; margin: 0; padding: 0; }
 .button:hover { background: var(--ink); }
 .button:disabled { opacity: 0.6; cursor: wait; }
 
-#work, .split { padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter); max-width: 1320px; margin: 0 auto; }
+#work, #reviews, .split { padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter); max-width: 1320px; margin: 0 auto; }
 .jump { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.25rem; }
-.category { margin-top: 3.5rem; scroll-margin-top: 1.5rem; }
-.photos { columns: 1; column-gap: 1.25rem; margin-top: 1.25rem; }
-.photos li { break-inside: avoid; padding-bottom: 1.5rem; }
+.category { margin-top: 6rem; scroll-margin-top: 1.5rem; }
+.category h3 { font-size: clamp(2rem, 3vw, 2.25rem); letter-spacing: -0.02em; }
+.jump + .category { margin-top: 3.5rem; }
+/* Rows, not columns, so the first photos are at the top on every screen size. */
+.photos { display: grid; gap: 1.5rem 1.25rem; align-items: start; margin-top: 1.25rem; }
 .photos a { display: block; }
 .photos img { width: 100%; border-radius: 4px; }
-.pairs { display: grid; gap: 2rem 2.5rem; margin: 1.25rem 0 2rem; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; border-radius: 4px; overflow: hidden; }
-.pair a { position: relative; display: block; }
-.pair a:focus-visible { outline-offset: -3px; }
-.pair img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+/* Capped at 800px because the photos are small and would blur if stretched further. */
+.pairs { display: grid; gap: 3.5rem; max-width: 800px; margin: 1.25rem 0 2rem; }
+.pair { display: grid; gap: 0.75rem; }
+.pair a { position: relative; display: block; border-radius: 4px; overflow: hidden; }
+.pair img { width: 100%; }
 .pair span {
   position: absolute; left: 0; bottom: 0; padding: 0.3rem 0.75rem;
   background: #fff; color: var(--ink); font-size: 0.95rem; font-weight: 600; line-height: 1.4;
@@ -73,6 +75,14 @@ ul { list-style: none; margin: 0; padding: 0; }
 .split { display: grid; gap: 2.5rem; border-top: 1px solid var(--line); }
 .services { margin-top: 1rem; }
 .services li { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.areas-title { margin-top: 2.5rem; }
+.areas { columns: 2; column-gap: 2rem; margin-top: 1rem; }
+.areas li { padding: 0.25rem 0; }
+#reviews { border-top: 1px solid var(--line); }
+.reviews { margin-top: 2rem; }
+.reviews li { break-inside: avoid; padding-bottom: 2.5rem; }
+.reviews figure, .reviews blockquote, .reviews blockquote p { margin: 0; }
+.reviews figcaption { margin-top: 0.75rem; font-weight: 600; }
 form { display: grid; gap: 1.1rem; }
 label { display: grid; gap: 0.35rem; font-weight: 600; }
 input, textarea { width: 100%; padding: 0.7rem; border: 1px solid #8794a1; border-radius: 4px; font: inherit; font-weight: 400; }
@@ -96,12 +106,12 @@ footer { padding: 2rem var(--gutter); background: var(--ink); color: #fff; }
 #viewer [data-step="-1"] { left: 0.75rem; }
 #viewer [data-step="1"] { right: 0.75rem; }
 
-@media (min-width: 600px) { .photos { columns: 2; } }
+@media (min-width: 600px) { .photos { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 800px) {
   .hero { grid-template-columns: 1fr 1fr; }
   .hero img { height: min(80vh, 760px); }
   .split { grid-template-columns: 1fr 1fr; gap: 5rem; }
-  .pairs { grid-template-columns: 1fr 1fr; }
+  .reviews { columns: 2; column-gap: 5rem; }
 }
-@media (min-width: 1000px) { .photos { columns: 3; } }
+@media (min-width: 1000px) { .photos { grid-template-columns: repeat(3, 1fr); } }
 .trap { position: absolute; left: -9999px; }
