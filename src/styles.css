@@ -53,9 +53,11 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 #work, #reviews, .split { padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter); max-width: 1320px; margin: 0 auto; }
 .jump { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.25rem; }
-.category { margin-top: 6rem; scroll-margin-top: 1.5rem; }
+/* Alternating full-width backgrounds. The shadow extends the color to the screen edges; clip-path trims it to this section. */
+.category { --bg: #fff; padding: clamp(3rem, 6vw, 4.5rem) 0; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+.category:nth-of-type(even) { --bg: var(--panel); }
+.category:last-child { padding-bottom: 0; }
 .category h3 { font-size: clamp(2rem, 3vw, 2.25rem); letter-spacing: -0.02em; }
-.jump + .category { margin-top: 3.5rem; }
 /* Rows, not columns, so the first photos are at the top on every screen size. */
 .photos { display: grid; gap: 1.5rem 1.25rem; align-items: start; margin-top: 1.25rem; }
 .photos a { display: block; }
