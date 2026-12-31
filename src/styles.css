@@ -53,7 +53,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 #work, #reviews, .split { padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter); max-width: 1320px; margin: 0 auto; }
 .jump { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.25rem; }
-.category { margin-top: 3.5rem; scroll-margin-top: 1.5rem; }
+.category { margin-top: clamp(4.5rem, 9vw, 6.5rem); padding-top: 1.25rem; border-top: 4px solid var(--navy); scroll-margin-top: 1.5rem; }
+.category h3 { font-size: clamp(2rem, 3.5vw, 2.5rem); letter-spacing: -0.02em; color: var(--navy); }
+.jump + .category { margin-top: 3rem; }
 /* Rows, not columns, so the first photos are at the top on every screen size. */
 .photos { display: grid; gap: 1.5rem 1.25rem; align-items: start; margin-top: 1.25rem; }
 .photos a { display: block; }
@@ -61,10 +63,10 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* Capped at 800px because the photos are small and would blur if stretched further. */
 .pairs { display: grid; gap: 3.5rem; max-width: 800px; margin: 1.25rem 0 2rem; }
 .pair { display: grid; gap: 0.75rem; }
-.pair a { position: relative; display: block; }
-.pair img { width: 100%; border-radius: 4px; }
+.pair a { position: relative; display: block; border-radius: 4px; overflow: hidden; }
+.pair img { width: 100%; }
 .pair span {
-  position: absolute; left: 0; bottom: 0; padding: 0.3rem 0.75rem; border-bottom-left-radius: 4px;
+  position: absolute; left: 0; bottom: 0; padding: 0.3rem 0.75rem;
   background: #fff; color: var(--ink); font-size: 0.95rem; font-weight: 600; line-height: 1.4;
 }
 .pair a:last-child span { background: var(--navy); color: #fff; }
