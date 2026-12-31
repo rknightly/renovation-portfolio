@@ -126,6 +126,23 @@ const structuredData = JSON.stringify({
           sections.map((s) => (
             <section id={s.folder} class="category">
               <h3>{s.title}</h3>
+              {s.photos.length > 0 && (
+                <ul class="photos">
+                  {s.photos.map((photo) => (
+                    <li>
+                      <a href={photo.full} data-photo data-caption={photo.caption ?? ""}>
+                        <Image
+                          src={photo.image}
+                          alt={photo.alt}
+                          widths={[360, 600, 900]}
+                          sizes="(min-width: 1000px) 380px, (min-width: 600px) 50vw, 100vw"
+                        />
+                      </a>
+                      {photo.caption && <p>{photo.caption}</p>}
+                    </li>
+                  ))}
+                </ul>
+              )}
               {s.pairs.length > 0 && (
                 <ul class="pairs">
                   {s.pairs.map((pair) => (
@@ -144,23 +161,6 @@ const structuredData = JSON.stringify({
                         ))}
                       </div>
                       <p>{pair.caption}</p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {s.photos.length > 0 && (
-                <ul class="photos">
-                  {s.photos.map((photo) => (
-                    <li>
-                      <a href={photo.full} data-photo data-caption={photo.caption ?? ""}>
-                        <Image
-                          src={photo.image}
-                          alt={photo.alt}
-                          widths={[360, 600, 900]}
-                          sizes="(min-width: 1000px) 380px, (min-width: 600px) 50vw, 100vw"
-                        />
-                      </a>
-                      {photo.caption && <p>{photo.caption}</p>}
                     </li>
                   ))}
                 </ul>

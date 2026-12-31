@@ -7,7 +7,7 @@ Merging to `main` publishes it. Make changes on a branch (or a fork) and open a 
 
 1. Put the file in the folder for its category under `src/photos/`, e.g. `src/photos/kitchens/09-blue-island.jpg`.
    Use lowercase `.jpg`, `.jpeg`, `.png` or `.webp`. Convert HEIC to JPG first.
-   Photos appear in file name order, so the number prefix sets the position.
+   Photos appear in file name order, so the number prefix sets the position. Put the best ones first.
 2. Optionally add a caption in `src/captions.json`, keyed by `folder/file-name`. Describe only what is visible.
 3. **Before committing**, run `npm run photos:fix`. It removes metadata, including the GPS location phones embed,
    and shrinks large files. This repo is public: a photo committed with GPS data exposes a customer's address
